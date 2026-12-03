@@ -15,3 +15,8 @@ database_url = URL.create(
     database=os.getenv("POSTGRES_DB", "factura"),
 )
 frontend_origin = os.getenv("FRONTEND_ORIGIN", "http://127.0.0.1:5173")
+jwt_secret = os.getenv("JWT_SECRET", "")
+if len(jwt_secret) < 32:
+    raise RuntimeError("Укажите JWT_SECRET длиной не менее 32 символов в .env")
+
+cookie_secure = os.getenv("COOKIE_SECURE", "false").lower() == "true"

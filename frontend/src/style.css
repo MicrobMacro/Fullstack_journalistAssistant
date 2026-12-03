@@ -13,10 +13,10 @@ nav { display: grid; gap: 8px; margin-top: 65px; }
 nav a { display: flex; align-items: center; gap: 12px; padding: 12px 10px; text-decoration: none; border: 2px solid transparent; font-size: 14px; font-weight: 700; }
 nav a.active { background: var(--yellow); border-color: var(--ink); box-shadow: 3px 3px var(--ink); }
 nav a:hover:not(.active) { background: #f2f2eb; }
-.sidebar-footer { display: flex; gap: 9px; align-items: center; margin-top: auto; padding: 17px 4px 0; border-top: 1px solid var(--line); font-size: 13px; font-weight: bold; }
+
 main { width: 100%; max-width: 1520px; padding: 25px clamp(22px, 4vw, 58px) 55px; margin: 0 auto; }
 .topline { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 16px; font-size: 13px; font-weight: 700; }
-.topline span:last-child, .meta { font-family: Consolas, monospace; font-size: 12px; letter-spacing: .07em; }
+.meta { font-family: Consolas, monospace; font-size: 12px; letter-spacing: .07em; }
 .hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; overflow: hidden; min-height: 248px; padding: 34px clamp(24px, 4vw, 55px); border: 2px solid var(--ink); box-shadow: 6px 6px var(--ink); background: var(--yellow); }
 .hero-copy { z-index: 1; }
 .hero h1 { margin: 0; max-width: 700px; font-weight: 900; font-size: clamp(38px, 5.2vw, 79px); line-height: .96; letter-spacing: -.075em; }
@@ -86,7 +86,7 @@ main { width: 100%; max-width: 1520px; padding: 25px clamp(22px, 4vw, 58px) 55px
   .sidebar { padding: 14px 15px; border-right: 0; border-bottom: 2px solid var(--ink); }
   nav { display: flex; overflow: auto; margin: 15px -4px 0; padding: 4px; }
   nav a { white-space: nowrap; padding: 7px; }
-  .sidebar-footer { display: none; }
+
   main { padding: 17px 17px 38px; }
   .hero { min-height: 185px; }
   .hero-art { width: 105px; height: 105px; flex-basis: 105px; }
@@ -103,4 +103,25 @@ main { width: 100%; max-width: 1520px; padding: 25px clamp(22px, 4vw, 58px) 55px
   .card-grid, .board { grid-template-columns: 1fr; }
   .lane-items { min-height: 0; }
   .row { grid-template-columns: auto minmax(0, 1fr); }
+}
+.topline { align-items: center; }
+.account { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.account span { overflow-wrap: anywhere; }
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: 22px; }
+.auth-card { max-width: 780px; width: 100%; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); background: var(--paper); border: 2px solid var(--ink); box-shadow: 7px 7px var(--ink); }
+.auth-banner { background: var(--yellow); border-right: 2px solid var(--ink); padding: 30px; min-height: 400px; display: flex; flex-direction: column; justify-content: space-between; }
+.auth-banner .brand-mark { background: var(--paper); }
+.auth-heart { position: relative; display: grid; place-items: center; flex: 1; background-image: radial-gradient(var(--ink) 1px, transparent 1px); background-size: 15px 15px; margin-top: 20px; }
+.auth-heart > svg { width: 164px; height: 164px; fill: var(--paper); stroke-width: 1.15; transform: rotate(-12deg); filter: drop-shadow(6px 7px 0 var(--ink)); }
+.auth-heart > span { position: absolute; }
+.auth-heart > span > svg { width: 42px; height: 42px; stroke-width: 2.4; }
+.auth-form { display: grid; align-content: center; gap: 20px; padding: 36px clamp(23px, 4vw, 45px); }
+.auth-form h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1; letter-spacing: -.06em; margin: 0 0 6px; }
+.auth-form > a { font-size: 14px; font-weight: 700; justify-self: center; text-underline-offset: 4px; }
+@media (max-width: 650px) {
+  .auth-card { grid-template-columns: 1fr; }
+  .auth-banner { border-right: 0; border-bottom: 2px solid var(--ink); min-height: auto; padding: 19px; }
+  .auth-heart { display: none; }
+  .topline > span { display: none; }
+  .account { margin-left: auto; }
 }
