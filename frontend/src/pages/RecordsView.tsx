@@ -1,3 +1,4 @@
+import ConnectionMap from './ConnectionMap';
 import { Chip } from '@mui/material';
 import { FileText, Link2, ShieldCheck } from 'lucide-react';
 import { statuses, type Records } from '../entities/data';
@@ -25,13 +26,7 @@ export default function RecordsView({ kind, records, actions }: Props) {
 
   if (kind === 'connections') {
     return <>
-      <div className="map panel" aria-label="Граф связей">
-        {records.connections.map((item) => <div className="map-edge" key={item.id}>
-          <div className="node">{titleOf(item.from_id)}</div>
-          <div className="edge-label"><span>{item.title}</span></div>
-          <div className="node">{titleOf(item.to_id)}</div>
-        </div>)}
-      </div>
+      <ConnectionMap sources={records.sources} connections={records.connections} />
       <div className="record-list">{records.connections.map((item) => <article className="record row" key={item.id}>
         <Link2 /><div><h3>{item.title}</h3><p>{titleOf(item.from_id)} → {titleOf(item.to_id)}</p></div>{actions?.(item.id)}
       </article>)}</div>

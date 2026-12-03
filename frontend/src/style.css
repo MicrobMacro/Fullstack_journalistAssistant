@@ -53,13 +53,24 @@ main { width: 100%; max-width: 1520px; padding: 25px clamp(22px, 4vw, 58px) 55px
 .row h3 { margin-top: 0; }
 .row > svg { box-sizing: content-box; background: var(--yellow); border: 1px solid var(--ink); padding: 8px; }
 .empty-lane { color: #555; margin: 10px; }
-.map { padding: clamp(14px, 4vw, 32px); margin-bottom: 17px; background-image: radial-gradient(#cecec3 1px, transparent 1px); background-size: 13px 13px; display: grid; gap: 15px; }
-.map-edge { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
-.node, .edge-label { text-align: center; overflow-wrap: anywhere; }
-.node { background: var(--yellow); border: 2px solid var(--ink); box-shadow: 3px 3px var(--ink); padding: 11px 6px; font-weight: 800; }
-.edge-label { display: flex; align-items: center; font-size: 13px; font-weight: 700; }
-.edge-label::before, .edge-label::after { content: ''; height: 2px; min-width: 6px; flex: 1; background: var(--ink); }
-.edge-label span { padding: 3px; background: var(--paper); }
+.map { overflow: auto; margin-bottom: 17px; background-image: radial-gradient(#cecec3 1px, transparent 1px); background-size: 13px 13px; }
+.map-canvas { position: relative; margin-inline: auto; }
+.map-line { position: absolute; height: 3px; background: var(--ink); transform-origin: left center; }
+.node { position: absolute; width: 144px; transform: translate(-50%, -50%); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--yellow); border: 2px solid var(--ink); box-shadow: 3px 3px var(--ink); padding: 11px 6px; font-size: 14px; font-weight: 800; }
+.page-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-left: auto; }
+.case-select { width: min(390px, 100%); background: var(--paper); }
+.screen-state { display: flex; align-items: center; gap: 12px; border: 2px dashed var(--ink); padding: 18px; background: var(--paper); }
+.record-actions { display: flex; gap: 5px; margin-top: 12px; }
+.record-actions .MuiButton-root { min-width: 34px; min-height: 34px; padding: 6px; border: 1px solid var(--ink); }
+.record-actions .MuiButton-root:hover { background: var(--yellow); }
+.row .record-actions { margin-top: 0; }
+.form-fields.MuiDialogContent-root { display: grid; gap: 17px; padding-top: 10px; }
+.MuiDialog-paper { border: 2px solid var(--ink); box-shadow: 5px 5px var(--ink) !important; }
+@media (max-width: 490px) { .row .record-actions { grid-column: 2; } }
+@media (prefers-reduced-motion: no-preference) {
+  .record { animation: record-in 180ms ease-out; }
+  @keyframes record-in { from { opacity: .4; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+}
 .timeline { list-style: none; margin: 0 0 0 6px; padding: 0 0 0 18px; border-left: 2px solid var(--ink); display: grid; gap: 18px; }
 .timeline li { position: relative; }
 .timeline li::before { content: ''; position: absolute; left: -26px; top: 4px; background: var(--yellow); height: 11px; width: 11px; border: 2px solid var(--ink); }
