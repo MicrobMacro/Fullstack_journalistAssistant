@@ -1,15 +1,17 @@
-import { useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { Alert, Button, CircularProgress } from '@mui/material';
 import { Heart, LogOut } from 'lucide-react';
 import { Link, Navigate, NavLink, Route, Routes } from 'react-router-dom';
-import { demoRepository } from '../entities/demoRepository';
+import { createApiRepository } from '../entities/apiRepository';
 import useSession from '../features/useSession';
 import AuthPage from '../pages/AuthPage';
-import WorkspacePage from '../pages/WorkspacePage';
 import { sections } from './sections';
+
+const WorkspacePage = lazy(() => import('../pages/WorkspacePage'));
 
 export default function App() {
   const session = useSession();
+  const repository = useMemo(() => createApiRepository(session.request), [session.request]);
   const [selected, setSelected] = useState<number>();
   const [signingOut, setSigningOut] = useState(false);
   const [logoutError, setLogoutError] = useState('');
@@ -57,12 +59,14 @@ export default function App() {
         </div>
       </div>
       {logoutError && <Alert severity="error">{logoutError}</Alert>}
-      <Routes>
-        {sections.map((section) => <Route key={section.path} path={section.path} element={
-          <WorkspacePage key={section.kind} section={section} repository={demoRepository} selected={selected} onSelect={setSelected} />
-        } />)}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <Suspense fallback={<div className="screen-state" role="status"><CircularProgress size={24} color="inherit" />Загрузка…</div>}>
+        <Routes>
+          {sections.map((section) => <Route key={section.path} path={section.path} element={
+            <WorkspacePage key={section.kind} section={section} repository={repository} selected={selected} onSelect={setSelected} />
+          } />)}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
     </main>
   </div>;
 }

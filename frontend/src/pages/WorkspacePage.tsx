@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Alert, Button, CircularProgress, MenuItem, TextField } from '@mui/material';
-import { Download, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Download, FolderOpen, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import type { Section } from '../app/sections';
 import type { Records } from '../entities/data';
 import type { Entry, Payload, Repository } from '../entities/repository';
@@ -87,6 +88,8 @@ export default function WorkspacePage({ section, repository, selected, onSelect 
     const item = items.find((record) => record.id === id);
     if (!item) return null;
     return <div className="record-actions">
+      {board && <Button component={Link} to="/sources" color="inherit"
+        aria-label={'Открыть: ' + item.title} onClick={() => onSelect(id)}><FolderOpen size={16} /></Button>}
       <Button color="inherit" aria-label={'Изменить: ' + item.title} onClick={() => setEditing(item)}><Pencil size={16} /></Button>
       <Button color="inherit" aria-label={'Удалить: ' + item.title} onClick={() => setRemoving(item)}><Trash2 size={16} /></Button>
     </div>;

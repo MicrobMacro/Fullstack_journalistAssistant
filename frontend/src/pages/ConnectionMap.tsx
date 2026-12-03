@@ -25,7 +25,7 @@ export default function ConnectionMap({ sources, connections }: { sources: Sourc
       })}
       {sources.map((source) => <div key={source.id} className="node" style={{
         left: points.get(source.id)?.x, top: points.get(source.id)?.y,
-      }} title={source.title}>{source.title}</div>)}
+      }} title={source.title}><span>{source.title}</span></div>)}
     </div>
   </div>;
 }
