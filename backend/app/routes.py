@@ -1,0 +1,53 @@
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Path
+
+from . import crud, models, schemas
+from .database import Db
+
+router = APIRouter(prefix="/api")
+RecordId = Annotated[int, Path(gt=0)]
+
+
+def investigation(db: Db, investigation_id: RecordId):
+    return crud.find(db, models.Investigation, investigation_id).id
+
+
+def no_parent():
+    return None
+
+
+def add_crud(path, model, input_schema, output_schema, parent=no_parent):
+    case_dependency = Depends(parent)
+
+    @router.get(path, response_model=list[output_schema])
+    def list_items(db: Db, case_id: int | None = case_dependency):
+        return crud.list_records(db, model, case_id)
+
+    @router.post(path, response_model=output_schema, status_code=201)
+    def create_item(payload: input_schema, db: Db, case_id: int | None = case_dependency):
+        return crud.save(db, model, case_id, payload)
+
+    item_path = path + "/{record_id}"
+
+    @router.get(item_path, response_model=output_schema)
+    def get_item(record_id: RecordId, db: Db, case_id: int | None = case_dependency):
+        return crud.find(db, model, record_id, case_id)
+
+    @router.put(item_path, response_model=output_schema)
+    def update_item(record_id: RecordId, payload: input_schema, db: Db, case_id: int | None = case_dependency):
+        item = crud.find(db, model, record_id, case_id)
+        return crud.save(db, model, case_id, payload, item)
+
+    @router.delete(item_path, status_code=204)
+    def delete_item(record_id: RecordId, db: Db, case_id: int | None = case_dependency):
+        crud.remove(db, crud.find(db, model, record_id, case_id))
+
+
+add_crud("/investigations", models.Investigation, schemas.InvestigationInput, schemas.InvestigationOut)
+
+case_path = "/investigations/{investigation_id}"
+add_crud(case_path + "/sources", models.Source, schemas.SourceInput, schemas.SourceOut, investigation)
+add_crud(case_path + "/connections", models.Connection, schemas.ConnectionInput, schemas.ConnectionOut, investigation)
+add_crud(case_path + "/events", models.Event, schemas.EventInput, schemas.EventOut, investigation)
+add_crud(case_path + "/evidence", models.Evidence, schemas.EvidenceInput, schemas.EvidenceOut, investigation)
