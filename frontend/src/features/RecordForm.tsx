@@ -1,17 +1,18 @@
 import { useState, type FormEvent } from 'react';
 import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, TextField } from '@mui/material';
-import { levels, statuses, type Source } from '../entities/data';
+import { levels, statuses, type ConnectionEndpoints, type Source } from '../entities/data';
 import type { Entry, Kind, Payload } from '../entities/repository';
 
 type Props = {
   kind: Kind;
   item?: Entry;
+  endpoints?: ConnectionEndpoints;
   sources: Source[];
   onCancel: () => void;
   onSave: (payload: Payload) => Promise<void>;
 };
 
-function initialValues(item?: Entry): Record<string, string> {
+function initialValues(item?: Entry | ConnectionEndpoints): Record<string, string> {
   const values = { title: '', description: '', status: statuses[0], trust: levels[0], date: '', url: '', from_id: '', to_id: '' };
   if (!item) return values;
   return { ...values, ...Object.fromEntries(Object.entries(item).map(([field, value]) => [field, String(value)])) };
@@ -25,8 +26,8 @@ function validUrl(value: string) {
   }
 }
 
-export default function RecordForm({ kind, item, sources, onCancel, onSave }: Props) {
-  const [values, setValues] = useState(initialValues(item));
+export default function RecordForm({ kind, item, endpoints, sources, onCancel, onSave }: Props) {
+  const [values, setValues] = useState(() => initialValues(item ?? endpoints));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failure, setFailure] = useState('');
   const [busy, setBusy] = useState(false);

@@ -1,11 +1,16 @@
 import ConnectionMap from './ConnectionMap';
 import { Chip } from '@mui/material';
 import { FileText, Link2, ShieldCheck } from 'lucide-react';
-import { statuses, type Records } from '../entities/data';
+import { statuses, type ConnectionEndpoints, type Records } from '../entities/data';
 
-type Props = { kind: keyof Records; records: Records; actions?: (id: number) => React.ReactNode };
+type Props = {
+  kind: keyof Records;
+  records: Records;
+  actions?: (id: number) => React.ReactNode;
+  onConnect: (endpoints: ConnectionEndpoints) => void;
+};
 
-export default function RecordsView({ kind, records, actions }: Props) {
+export default function RecordsView({ kind, records, actions, onConnect }: Props) {
   const titleOf = (id: number) => records.sources.find((source) => source.id === id)?.title ?? 'Источник';
 
   if (kind === 'investigations') {
@@ -26,7 +31,7 @@ export default function RecordsView({ kind, records, actions }: Props) {
 
   if (kind === 'connections') {
     return <>
-      <ConnectionMap sources={records.sources} connections={records.connections} />
+      <ConnectionMap sources={records.sources} connections={records.connections} onConnect={onConnect} />
       <div className="record-list">{records.connections.map((item) => <article className="record row" key={item.id}>
         <Link2 /><div><h3>{item.title}</h3><p>{titleOf(item.from_id)} → {titleOf(item.to_id)}</p></div>{actions?.(item.id)}
       </article>)}</div>

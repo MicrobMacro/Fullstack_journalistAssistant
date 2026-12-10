@@ -3,7 +3,7 @@ import { Alert, Button, CircularProgress, MenuItem, TextField } from '@mui/mater
 import { Download, FolderOpen, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Section } from '../app/sections';
-import type { Records } from '../entities/data';
+import type { ConnectionEndpoints, Records } from '../entities/data';
 import type { Entry, Payload, Repository } from '../entities/repository';
 import { downloadEvidence } from '../features/downloadEvidence';
 import RecordForm from '../features/RecordForm';
@@ -32,7 +32,7 @@ export default function WorkspacePage({ section, repository, selected, onSelect 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [revision, setRevision] = useState(0);
-  const [editing, setEditing] = useState<Entry | 'new' | null>(null);
+  const [editing, setEditing] = useState<Entry | ConnectionEndpoints | 'new' | null>(null);
   const [removing, setRemoving] = useState<Entry | null>(null);
   const { records, caseId } = result;
 
@@ -64,6 +64,8 @@ export default function WorkspacePage({ section, repository, selected, onSelect 
   const items = records[kind];
   const current = records.investigations.find((item) => item.id === caseId);
   const parentId = board ? undefined : caseId;
+  const editedItem = editing && editing !== 'new' && 'id' in editing ? editing : undefined;
+  const endpoints = editing && editing !== 'new' && !('id' in editing) ? editing : undefined;
   const canAdd = !loading && !error && (board || Boolean(current)) && (kind !== 'connections' || records.sources.length >= 2);
 
   function reload() {
@@ -72,7 +74,7 @@ export default function WorkspacePage({ section, repository, selected, onSelect 
   }
 
   async function save(payload: Payload) {
-    await repository.save(kind, payload, parentId, editing && editing !== 'new' ? editing.id : undefined);
+    await repository.save(kind, payload, parentId, editedItem?.id);
     setEditing(null);
     reload();
   }
@@ -122,9 +124,9 @@ export default function WorkspacePage({ section, repository, selected, onSelect 
           kind === 'connections' && records.sources.length < 2 ? 'Добавьте два источника, чтобы связать их.' : 'Записей пока нет.'
       }</p>}
       {(board || items.length > 0 || (kind === 'connections' && records.sources.length > 0)) &&
-        <RecordsView kind={kind} records={records} actions={actions} />}
+        <RecordsView kind={kind} records={records} actions={actions} onConnect={setEditing} />}
     </>}
-    {editing && <RecordForm kind={kind} item={editing === 'new' ? undefined : editing} sources={records.sources}
+    {editing && <RecordForm kind={kind} item={editedItem} endpoints={endpoints} sources={records.sources}
       onCancel={() => setEditing(null)} onSave={save} />}
     {removing && <RemoveRecord kind={kind} item={removing} onCancel={() => setRemoving(null)} onRemove={remove} />}
   </>;

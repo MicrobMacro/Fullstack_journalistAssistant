@@ -53,11 +53,16 @@ main { width: 100%; max-width: 1520px; padding: 25px clamp(22px, 4vw, 58px) 55px
 .row h3 { margin-top: 0; }
 .row > svg { box-sizing: content-box; background: var(--yellow); border: 1px solid var(--ink); padding: 8px; }
 .empty-lane { color: #555; margin: 10px; }
+.map-hint { margin: 0 0 8px; }
 .map { overflow: auto; margin-bottom: 17px; background-image: radial-gradient(#cecec3 1px, transparent 1px); background-size: 13px 13px; }
 .map-canvas { position: relative; margin-inline: auto; }
-.map-line { position: absolute; height: 3px; background: var(--ink); transform-origin: left center; }
-.node { position: absolute; width: 144px; transform: translate(-50%, -50%); text-align: center; overflow-wrap: anywhere; background: var(--yellow); border: 2px solid var(--ink); box-shadow: 3px 3px var(--ink); padding: 11px 6px; font-size: 14px; font-weight: 800; }
+.map-line { position: absolute; height: 3px; background: var(--ink); transform-origin: left center; pointer-events: none; }
+.map-line-draft { background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 13px); }
+.node { position: absolute; width: 144px; transform: translate(-50%, -50%); text-align: center; overflow-wrap: anywhere; background: var(--yellow); border: 2px solid var(--ink); color: var(--ink); box-shadow: 3px 3px var(--ink); padding: 11px 6px; font-family: inherit; font-size: 14px; font-weight: 800; }
 .node span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.node:not(:disabled) { cursor: crosshair; touch-action: none; user-select: none; }
+.node[aria-pressed="true"], .node[data-drop-target="true"] { background: var(--ink); color: var(--yellow); }
+.node:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .MuiInputLabel-root.Mui-focused:not(.Mui-error) { color: var(--ink); }
 .MuiOutlinedInput-root.Mui-focused:not(.Mui-error) .MuiOutlinedInput-notchedOutline { border-color: var(--ink); }
 .page-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-left: auto; }
