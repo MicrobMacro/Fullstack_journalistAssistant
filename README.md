@@ -15,11 +15,23 @@
 
 ## Стек
 
-Frontend использует React, TypeScript, React Router, Material UI и Vite. Backend использует Python, FastAPI, SQLAlchemy и PostgreSQL. Нужны Node.js 20.19+ или 22.12+, npm, Python 3.12+ и PostgreSQL. Для запуска PostgreSQL из репозитория понадобится Docker Compose.
+Frontend использует React, TypeScript, React Router, Material UI и Vite. Backend использует Python, FastAPI, SQLAlchemy и PostgreSQL.
 
 ## Запуск
 
-В корне репозитория скопируйте `.env.example` в `.env`. Заполните `POSTGRES_PASSWORD` своим локальным паролем и `JWT_SECRET` случайным ключом. Сгенерировать ключ можно командой:
+В корне репозитория, где находится `compose.yaml`, выполните команду с Docker Compose v2.
+
+```bash
+docker-compose up --build
+```
+
+Откройте приложение по адресу http://127.0.0.1:5173. Документация API доступна по адресу http://127.0.0.1:8000/docs. PostgreSQL хранит данные в томе `factura-data`, который сохраняется после `docker-compose down`.
+
+Для локального запуска Compose использует настройки по умолчанию. Чтобы задать свои, скопируйте `.env.example` в `.env` рядом с `compose.yaml`. При использовании существующего тома PostgreSQL сохраните прежние параметры подключения. Если оставить `JWT_SECRET` пустым, backend сгенерирует новый ключ при каждом запуске. Задайте постоянный ключ длиной от 32 символов, чтобы ранее выданные токены доступа оставались действительными после перезапуска.
+
+### Запуск для разработки
+
+Для ручного запуска нужны Node.js 20.19+ или 22.12+, npm и Python 3.12+. Выполняйте команды в папке `Fullstack_journalistAssistant`. Скопируйте `.env.example` в `.env` и заполните `POSTGRES_PASSWORD` и `JWT_SECRET`. Сгенерировать ключ можно так.
 
 ```bash
 python -c "import secrets; print(secrets.token_urlsafe(48))"
@@ -63,7 +75,7 @@ npm run dev
 
 API дел находится по пути `/api/investigations`. Вложенные маршруты имеют вид `/api/investigations/{id}/{sources|connections|events|evidence}`. Получение, изменение и удаление конкретной записи используют её идентификатор в конце пути. Удаление дела удаляет его записи. Удаление источника удаляет связанные с ним рёбра карты.
 
-JWT доступа действует 15 минут. Refresh-токен действует 7 дней и передаётся в HttpOnly-cookie. Выход завершает текущую сессию на сервере. При работе через HTTPS задайте `COOKIE_SECURE=true`. Vite перенаправляет запросы `/api` в FastAPI.
+JWT доступа действует 15 минут. Refresh-токен действует 7 дней и передаётся в HttpOnly-cookie. Выход завершает текущую сессию на сервере. При работе через HTTPS задайте `COOKIE_SECURE=true`. Запросы `/api` перенаправляет в FastAPI Nginx при запуске через Compose и Vite при ручном запуске.
 
 При обновлении БД из лабораторной №2 столбец `investigations.owner_id` добавляется автоматически. Созданные до регистрации дела сохраняются. Они станут доступны после того, как администратор БД назначит им конкретного владельца по `users.id`.
 
