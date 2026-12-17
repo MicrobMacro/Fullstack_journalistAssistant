@@ -17,7 +17,6 @@ def record_columns():
 
 
 def upgrade() -> None:
-    # These tables may already exist in a database created before Alembic.
     op.create_table(
         "investigations",
         sa.Column("id", sa.Integer(), primary_key=True),

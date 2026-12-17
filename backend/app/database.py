@@ -15,7 +15,6 @@ class Base(DeclarativeBase):
 
 
 def get_session() -> Iterator[Session]:
-    """Provide one session per request and close it when the request ends."""
     with Session(engine) as session:
         yield session
 
