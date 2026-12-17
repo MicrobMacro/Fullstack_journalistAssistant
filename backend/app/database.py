@@ -1,3 +1,4 @@
+from collections.abc import Iterator
 from typing import Annotated
 
 from fastapi import Depends
@@ -13,7 +14,8 @@ class Base(DeclarativeBase):
     pass
 
 
-def get_session():
+def get_session() -> Iterator[Session]:
+    """Provide one session per request and close it when the request ends."""
     with Session(engine) as session:
         yield session
 

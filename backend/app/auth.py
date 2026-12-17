@@ -11,11 +11,12 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 
-from .config import cookie_secure, jwt_secret
+from .config import cookie_secure, get_jwt_secret
 from .database import Db
 from .models import RefreshSession, User
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
+jwt_secret = get_jwt_secret()
 passwords = PasswordHash.recommended()
 dummy_hash = passwords.hash(token_urlsafe())
 bearer = HTTPBearer(auto_error=False)
